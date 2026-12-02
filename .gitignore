@@ -1,0 +1,8 @@
+.env
+venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+chat_history/
+profile_archive/
+PROJECT_PLAN.md

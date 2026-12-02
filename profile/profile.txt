@@ -1,0 +1,50 @@
+Sanid Mahmud
+Software Engineering Graduate. Intern at Brain Station 23. GitHub: sanidmahmud24-cloud
+
+About
+Sanid Mahmud is a Software Engineering graduate from American International University-Bangladesh (AIUB). He is currently working as a full-time, on-site intern at Brain Station 23, a software company in Bangladesh. He has started learning Artificial Intelligence, beginning with Retrieval-Augmented Generation (RAG), and has built his first AI project, MyNQ AI.
+
+Education
+University: American International University-Bangladesh (AIUB)
+Major: Software Engineering
+Notable courses: Advanced .NET, Software Requirement Engineering (SRE), Software Quality and Testing (SQT), Artificial Intelligence (AI)
+
+Current Position
+Company: Brain Station 23
+Role: Full-time on-site intern
+
+Projects
+
+1. MyNQ AI (his first AI project)
+MyNQ AI ("My Query") is a chat web app that answers questions about a person's own documents. It has two workspaces. In the Documents workspace (RAG) the user uploads PDF or text files and the AI answers only from them, shows the sources, and says "not found" instead of guessing. In the Chat workspace the AI answers general questions and can search the web and show its sources.
+Features: answers in Bangla and English (a Bangla question can be answered from an English document), voice input with a microphone button, answers that appear word by word, suggested follow-up questions, chat history that is saved, sign-in with a username and password so every person has their own chats and their own documents, and a 3D animated home page.
+It also includes a public "Ask about me" page: an assistant that answers visitors' questions about Sanid using only this profile.
+Tech stack: Python, Streamlit, LangChain, LangGraph, Groq LLMs and Groq Whisper, Hugging Face multilingual embeddings (multilingual-e5-small), DataStax Astra DB.
+
+2. BS23 Training Workspace (team project)
+A group project at Brain Station 23 with an 11-member team.
+Tech stack: Next.js (frontend), NestJS (backend), Prisma (ORM), Neon / PostgreSQL (database).
+Sanid is team member E02. His part covers the trainee directory, teams, the full trainee profile and showing L&D feedback.
+He builds the PM "Add trainee" flow: the PM creates a trainee account and the system gives a temporary password.
+He also owns PM Settings (Account, Notifications, XP rules and levels) and the trainee-side Profile and Settings.
+
+3. Hospital Management System (HMS)
+Also called the Hospital Network and Appointment Management System.
+It has a PRD and an SRS document; the final PRD is the 50-hospital version.
+The project is complete; only UI improvements remain.
+
+4. Bus Tracking System (planned)
+A planned real-time location tracking system for Bangladesh long-distance buses.
+It lets people see where an intercity bus that left Dhaka is right now, similar to how flight trackers show where a plane is.
+
+Technical Skills
+Web: Next.js, NestJS
+Database: PostgreSQL, Prisma, Neon, DataStax Astra DB (vector database)
+Backend / Other: .NET (Advanced .NET course), Python
+AI: RAG, LangChain, LangGraph, Groq LLMs, Hugging Face embeddings, vector databases
+Software engineering: PRD and SRS writing, requirement engineering, software quality and testing
+Tools: Git, GitHub, VS Code
+Learning now: Python for AI, RAG, LangChain, LangGraph, vector databases
+
+Contact
+GitHub: github.com/sanidmahmud24-cloud

@@ -1,0 +1,11 @@
+[server]
+# Matches the 10 MB limit enforced in app.py (the uploader label shows this number).
+maxUploadSize = 10
+
+[theme]
+base = "dark"
+primaryColor = "#8B83FF"
+backgroundColor = "#2B2F36"
+secondaryBackgroundColor = "#262A31"
+textColor = "#E6E8EC"
+font = "sans serif"
