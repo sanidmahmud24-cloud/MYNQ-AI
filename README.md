@@ -9,6 +9,14 @@ It has two modes, switchable from the sidebar:
 
 The flow between the modes is orchestrated with **LangGraph**.
 
+## Live demo
+
+**Ask about Sanid** — a public assistant that answers questions about the author (education, projects, skills), in Bangla or English, by typing or voice:
+
+**https://ask-sanid.streamlit.app**
+
+It answers only from the author's profile (`profile/`), says *"I don't have that information about Sanid."* when something is not in it, and limits each visit to 20 questions. The full app (Documents and Chat workspaces, accounts) runs locally with `streamlit run app.py`; see the setup steps below.
+
 > Screenshots: _(add a screenshot of the app here)_
 
 ## Features
