@@ -9,6 +9,7 @@ Differences from the main app (app.py):
 Run:  streamlit run ask_me.py --server.port 8502
 """
 
+import logging
 import warnings
 
 warnings.filterwarnings("ignore")
@@ -173,6 +174,9 @@ if question and not limit_reached:
                 first = next(stream, None)
             answer = st.write_stream(chain([first] if first else [], stream))
         except Exception as err:
+            # The visitor sees a short friendly message; the REAL error goes to the app log
+            # (on Streamlit Cloud: "Manage app" -> logs), so you can find out what is wrong.
+            logging.getLogger("ask_me").exception("Could not answer the question")
             st.error(friendly_error(err))
             messages.pop()
             st.stop()
