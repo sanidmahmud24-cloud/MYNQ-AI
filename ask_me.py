@@ -3,7 +3,7 @@
 
 Differences from the main app (app.py):
   - no uploading, no deleting, no sidebar, no web search, no saved history
-  - answers come only from the profile collection, with sources
+  - answers come only from the profile collection (the raw source text is not shown to visitors)
   - each visitor can ask a limited number of questions
 
 Run:  streamlit run ask_me.py --server.port 8502
@@ -47,8 +47,9 @@ PROMPT = (
     "You are the AI assistant on {owner}'s portfolio page. Visitors (recruiters, clients, friends) ask about {owner}. "
     "Answer ONLY from the context below and speak about him in the third person (\"{first} ...\").\n"
     "Rules:\n"
-    "- If the context does not contain the answer, begin your reply with: \"I don't have that information about {first}.\" "
-    "and, only if a GitHub link is in the context, suggest checking it.\n"
+    "- If the context does not contain the answer, reply with exactly this one sentence and nothing else "
+    "(no suggestions, no links, no explanation, in English even if the question is in another language): "
+    "\"I don't have that information about {first}.\"\n"
     "- Never invent skills, jobs, dates, numbers or contact details.\n"
     "- If the request is not about {owner} (coding help, general chat, jokes, opinions), reply with exactly one polite sentence "
     "that begins with: \"I can only answer questions about {first}.\" and invites questions about him.\n"
@@ -57,7 +58,7 @@ PROMPT = (
     "- Reply in the same language as the question. Be short and friendly: a few sentences or a short list.\n\n"
     "Context:\n{context}"
 )
-# Replies that start like this are not "real" answers: no sources and no follow-up suggestions for them.
+# Replies that start like this are not "real" answers: no follow-up suggestions for them.
 NO_ANSWER_STARTS = ("I don't have that information", f"I can only answer questions about {FIRST}")
 
 
@@ -77,17 +78,10 @@ def answer_stream(question: str, history: list, holder: dict):
             yield piece.content
 
 
-def show_sources(sources: list[dict]) -> None:
-    with st.expander(f"Where this comes from ({len(sources)})"):
-        for s in sources:
-            st.markdown(f"**{s['label']}**")
-            st.caption(s["text"])
-
-
 # ---------- state ----------
 
 if "messages" not in st.session_state:
-    st.session_state.messages = []      # [{"role", "content", "sources"?}]
+    st.session_state.messages = []      # [{"role", "content"}]
     st.session_state.followups = []
     st.session_state.asked = 0
 
@@ -127,8 +121,6 @@ if not messages:
 for m in messages:
     with st.chat_message(m["role"]):
         st.markdown(m["content"])
-        if m.get("sources"):
-            show_sources(m["sources"])
 
 if messages and st.session_state.followups:
     st.caption("✨ Ask next")
@@ -182,15 +174,10 @@ if question and not limit_reached:
             st.stop()
 
         no_info = answer.strip().startswith(NO_ANSWER_STARTS)
-        sources = [] if no_info else [
-            {"label": d.metadata.get("source", "profile") + (f", page {d.metadata['page']}" if d.metadata.get("page") else ""),
-             "text": d.page_content}
-            for d in holder.get("docs", [])
-        ]
-        if sources:
-            show_sources(sources)
+        # No "sources" box on purpose: it would show visitors the raw pieces of the profile
+        # that were searched, which can contain much more than the question asked for.
 
-    messages.append({"role": "assistant", "content": answer, "sources": sources})
+    messages.append({"role": "assistant", "content": answer})
     st.session_state.asked += 1
     if not no_info:
         with st.spinner("✨ Thinking of follow-up questions ..."):
